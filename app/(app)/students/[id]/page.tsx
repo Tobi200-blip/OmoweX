@@ -80,7 +80,7 @@ export default async function StudentProfilePage({ params }: { params: Promise<{
        left join report_remarks rr on rr.student_id = s.id and rr.term_id = $2
        where s.id = $1
        group by rr.teacher_remark, rr.principal_remark, rr.is_published`,
-      [id, term.id, user.role === "teacher" ? user.userId : null]
+      [id, term.id, user.role === "teacher" ? user.userId : null, user.role === "parent"]
     )).rows[0] : null;
 
     const fee = canSeeFinance && term ? (await c.query<{ balance: number; paid: number }>(
@@ -180,7 +180,7 @@ export default async function StudentProfilePage({ params }: { params: Promise<{
       </section>}
 
       <div className="flex flex-wrap gap-2">
-        <Link href="/students" className={btnSecondary}>Back to students</Link>
+        <Link href={user.role === "parent" ? "/dashboard" : "/students"} className={btnSecondary}>{user.role === "parent" ? "Back to dashboard" : "Back to students"}</Link>
         {isSchoolAdmin && <Link href={`/students/${student.id}/edit`} className={btnSecondary}>Edit record</Link>}
       </div>
     </div>
