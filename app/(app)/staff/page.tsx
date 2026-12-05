@@ -35,7 +35,7 @@ export default async function StaffPage() {
     <>
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Staff</h1>
-        <p className="text-sm text-neutral-500">Add teachers and admins, and give them a login.</p>
+        <p className="text-sm text-neutral-500">Add teachers and admins, and give them a login. <a href="/staff/attendance" className="underline">Gate attendance</a></p>
       </div>
 
       <section className={`${card} space-y-4`}>
