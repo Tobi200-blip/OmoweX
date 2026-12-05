@@ -21,7 +21,7 @@ export default async function EditStudentPage({ params }: { params: Promise<{ id
     );
     const cl = await c.query<{ id: string; name: string }>("select id, name from classes order by name");
     const g = await c.query<Guardian>(
-      `select u.id, u.full_name, u.phone, u.email, (u.auth_user_id is not null) as has_login, u.is_active,
+      `select u.id, u.full_name, u.phone, u.email, (u.auth_user_id is not null) as has_login, u.is_active, u.pin_set,
               g.relationship, g.is_primary
        from student_guardians g join users u on u.id = g.parent_id and u.school_id = g.school_id
        where g.student_id = $1

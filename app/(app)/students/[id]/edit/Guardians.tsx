@@ -2,6 +2,7 @@ import ActionForm from "@/components/ActionForm";
 import { badge, btnDanger, btnPrimary, btnSmall, card, input, label } from "@/lib/ui";
 import { giveLogin, resetPassword, setActive } from "@/app/(app)/staff/actions";
 import { addGuardian, removeGuardian } from "../../guardian-actions";
+import ParentInvite from "./ParentInvite";
 
 export type Guardian = {
   id: string;
@@ -10,6 +11,7 @@ export type Guardian = {
   email: string | null;
   has_login: boolean;
   is_active: boolean;
+  pin_set: boolean;
   relationship: string | null;
   is_primary: boolean;
 };
@@ -40,10 +42,12 @@ export default function Guardians({ studentId, guardians }: { studentId: string;
                   {g.relationship && <span className={badge}>{g.relationship}</span>}
                   {g.is_primary && <span className={badge}>Primary contact</span>}
                   {!g.has_login && <span className={badge}>No login</span>}
+                  {g.has_login && !g.email && <span className={badge}>{g.pin_set ? "Phone + PIN" : "PIN not set yet"}</span>}
                   {g.has_login && !g.is_active && <span className={`${badge} bg-red-50 text-red-700`}>Deactivated</span>}
                 </div>
               </div>
 
+              {(!g.has_login || g.email) && (
               <ActionForm
                 key="login"
                 action={g.has_login ? resetPassword : giveLogin}
@@ -63,6 +67,9 @@ export default function Guardians({ studentId, guardians }: { studentId: string;
                   </>
                 )}
               </ActionForm>
+              )}
+
+              {g.is_active && g.phone && !(g.has_login && g.email) && <ParentInvite userId={g.id} pinSet={g.pin_set} />}
 
               {g.has_login && (
                 <ActionForm
