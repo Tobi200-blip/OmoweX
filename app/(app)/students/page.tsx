@@ -166,7 +166,7 @@ export default async function StudentsPage({
                   {s.full_name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate font-medium">{s.full_name}</p>
+                  <Link href={`/students/${s.id}`} className="truncate font-medium text-[#14284b] hover:underline">{s.full_name}</Link>
                   <p className="truncate text-sm text-neutral-500">
                     {s.admission_no} · {s.class_name ?? "No class"}
                   </p>
