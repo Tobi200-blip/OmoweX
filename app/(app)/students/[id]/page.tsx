@@ -79,6 +79,7 @@ export default async function StudentProfilePage({ params }: { params: Promise<{
        left join assessment_components ac on ac.id = sc.component_id and ac.school_id = sc.school_id
        left join report_remarks rr on rr.student_id = s.id and rr.term_id = $2
        where s.id = $1
+         and ($4::boolean = false or coalesce(rr.is_published, false))
        group by rr.teacher_remark, rr.principal_remark, rr.is_published`,
       [id, term.id, user.role === "teacher" ? user.userId : null, user.role === "parent"]
     )).rows[0] : null;
