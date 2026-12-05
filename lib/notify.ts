@@ -32,3 +32,15 @@ export async function notifyGuardians(c: PoolClient, o: { schoolId: string; item
   );
   return { recipients: new Set(sent.rows.map((r) => r.user_id)).size, items: items.length };
 }
+
+/** In-app notice for staff (duty rosters, swap decisions). Same settings switch as every other kind. */
+export async function notifyStaff(c: PoolClient, o: { schoolId: string; userIds: string[]; kind: string; title: string; message: string }) {
+  const off = await c.query("select 1 from notification_settings where kind = $1 and not enabled", [o.kind]);
+  if (off.rowCount || o.userIds.length === 0) return 0;
+  const r = await c.query(
+    `insert into notifications (school_id, user_id, channel, title, message, kind, status, sent_at)
+     select $1, u, 'in_app', $3, $4, $2, 'sent', now() from unnest($5::uuid[]) as u`,
+    [o.schoolId, o.kind, o.title, o.message, o.userIds]
+  );
+  return r.rowCount ?? 0;
+}
