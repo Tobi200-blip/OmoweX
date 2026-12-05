@@ -295,7 +295,7 @@ async function ParentResults({ userId, schoolId }: { userId: string; schoolId: s
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#e8edf7] text-sm font-semibold text-[#14284b]" aria-hidden>
                   {child.full_name.split(" ").map((word) => word[0]).slice(0, 2).join("")}
                 </span>
-                <p className="min-w-0 truncate font-medium">{child.full_name}</p>
+                <Link href={`/students/${child.id}`} className="min-w-0 truncate font-medium text-[#14284b] hover:underline">{child.full_name}</Link>
               </div>
               {child.class_name && <span className={badge}>{child.class_name}</span>}
             </div>
