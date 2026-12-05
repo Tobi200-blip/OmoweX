@@ -166,7 +166,7 @@ export default async function StudentsPage({
                   {s.full_name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
                 </span>
                 <div className="min-w-0">
-                  <Link href={`/students/${s.id}`} className="truncate font-medium text-[#14284b] hover:underline">{s.full_name}</Link>
+                  <Link href={`/students/${s.id}`} aria-label={`View profile for ${s.full_name}`} className="group inline-flex max-w-full items-center gap-1 truncate font-semibold text-[#14284b] underline decoration-[#c9a227] decoration-2 underline-offset-4 transition-colors hover:text-[#9a7412] focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]"><span className="truncate">{s.full_name}</span><span aria-hidden="true" className="shrink-0 text-xs text-[#9a7412] opacity-80 group-hover:translate-x-0.5">View profile →</span></Link>
                   <p className="truncate text-sm text-neutral-500">
                     {s.admission_no} · {s.class_name ?? "No class"}
                   </p>
