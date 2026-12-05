@@ -14,7 +14,12 @@ function linksFor(role: Role, unread: number) {
     links.push({ href: "/fees", label: "Fees", icon: "fees" });
     links.push({ href: "/notifications", label: "Alerts", icon: "bell", badge: unread });
   }
+  if (role === "secretary") {
+    links.push({ href: "/exams", label: "Exams", icon: "results" });
+    links.push({ href: "/notifications", label: "Alerts", icon: "bell", badge: unread });
+  }
   if (role === "proprietor" || role === "admin" || role === "teacher") {
+    links.push({ href: "/exams", label: "Exams", icon: "results", more: true });
     links.push({ href: "/students", label: "Students", icon: "students", more: role !== "teacher" });
     links.push({ href: "/attendance", label: "Attendance", icon: "attendance" });
     links.push({ href: "/results", label: "Results", icon: "results" });
@@ -42,7 +47,7 @@ async function Shell({ children }: { children: React.ReactNode }) {
   const user = await requireUser();
   // Parents see a count of unread alerts on their nav.
   const unread =
-    user.role === "parent"
+    user.role === "parent" || user.role === "secretary"
       ? await withTenant(user.schoolId, async (c) =>
           (
             await c.query<{ n: number }>(

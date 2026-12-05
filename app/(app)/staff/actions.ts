@@ -27,7 +27,7 @@ export async function addStaff(_: FormState, fd: FormData): Promise<FormState> {
   const position = str(fd, "position");
 
   if (fullName.length < 2 || fullName.length > 120) return { error: "Enter the person's full name." };
-  if (role !== "teacher" && role !== "admin") return { error: "Choose teacher or admin." };
+  if (role !== "teacher" && role !== "admin" && role !== "secretary") return { error: "Choose teacher, secretary or admin." };
   if (role === "admin" && actor.role !== "proprietor") return { error: "Only the proprietor can add an admin." };
   const phone = phoneRaw ? normalisePhone(phoneRaw) : null;
   if (phoneRaw && !phone) return { error: "That phone number doesn't look right. Example: 0801 234 5678." };

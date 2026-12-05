@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { pool, withTenant } from "@/lib/db";
 
-export type Role = "proprietor" | "admin" | "teacher" | "parent";
+export type Role = "proprietor" | "admin" | "teacher" | "parent" | "secretary";
 
 export type CurrentUser = {
   userId: string; // users.id (our table)

@@ -25,7 +25,7 @@ export default async function StaffPage() {
         `select u.id, u.full_name, u.role, u.email, u.phone, u.is_active,
                 (u.auth_user_id is not null) as has_login, p.staff_no, p.position
          from users u left join staff_profiles p on p.user_id = u.id
-         where u.role in ('proprietor', 'admin', 'teacher')
+         where u.role in ('proprietor', 'admin', 'teacher', 'secretary')
          order by (u.role = 'proprietor') desc, u.is_active desc, u.full_name`
       )
     ).rows
@@ -50,6 +50,7 @@ export default async function StaffPage() {
               Role
               <select name="role" className={`${input} mt-1`} defaultValue="teacher">
                 <option value="teacher">Teacher</option>
+                <option value="secretary">Secretary (exam printing)</option>
                 {user.role === "proprietor" && <option value="admin">Admin</option>}
               </select>
             </label>
@@ -76,7 +77,7 @@ export default async function StaffPage() {
 
       <section className="space-y-3">
         {staff.map((s) => {
-          const manageable = s.role === "teacher" || (s.role === "admin" && user.role === "proprietor");
+          const manageable = s.role === "teacher" || s.role === "secretary" || (s.role === "admin" && user.role === "proprietor");
           return (
             <div key={s.id} className={`${card} space-y-3`}>
               <div className="flex flex-wrap items-start justify-between gap-2">

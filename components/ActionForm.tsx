@@ -49,7 +49,8 @@ export default function ActionForm({
       onSubmit={(e) => {
         e.preventDefault();
         if (confirm && !window.confirm(confirm)) return;
-        const fd = new FormData(e.currentTarget);
+        // pass the clicked button so a button with name/value (Approve / Return) is part of the data
+        const fd = new FormData(e.currentTarget, (e.nativeEvent as SubmitEvent).submitter as HTMLElement | null);
         const r = review?.(fd);
         if (r) {
           setReviewing({ fd, ...r });

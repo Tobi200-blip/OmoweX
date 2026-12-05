@@ -18,6 +18,7 @@ export type Action =
   | "roster:swap"
   | "exam:submit"
   | "exam:review"
+  | "exam:print"
   | "gate:scan";
 
 export type Facts = { teachesSubject?: boolean; isFormTeacher?: boolean };
@@ -37,6 +38,7 @@ const RULES: Record<Action, (role: Role, f: Facts) => boolean> = {
   "roster:swap": (r) => r === "teacher" || r === "admin",
   "exam:submit": (r) => r === "teacher",
   "exam:review": (r) => ADMIN.includes(r),
+  "exam:print": (r) => ADMIN.includes(r) || r === "secretary",
   "gate:scan": (r) => ADMIN.includes(r),
 };
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/session";
 import InstallPrompt from "@/components/InstallPrompt";
 import Progress from "@/components/Progress";
@@ -19,6 +20,7 @@ const greeting = () => {
 
 export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {
   const user = await requireUser();
+  if (user.role === "secretary") redirect("/exams");
   const today = lagosToday();
   const isAdmin = user.role === "proprietor" || user.role === "admin";
   const isTeacher = user.role === "teacher";
